@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>潮界工事 · Tideworks</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f1f5ed;background:#0c171b;font:16px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}button{cursor:pointer;color:inherit;background:none;border:0;font:inherit}
+main,header,footer{max-width:1320px;padding-inline:4%;margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:78px}.brand{font-weight:850;letter-spacing:1.6px;font-size:21px}.brand:before,h2:before{content:"";display:inline-block;width:6px;height:1em;background:#ffc162;transform:skewX(-18deg);box-shadow:9px 0 #ffc162;margin:0 20px 0 3px;vertical-align:-.08em}
+small,.label,footer,.num{font:600 12px/1.6 Consolas,monospace;letter-spacing:1px;color:#97b8bd}.brand small{margin-left:12px}#lang{border:1px solid #406067;padding:5px 15px;border-radius:5px;font-size:14px}
+.feature{background:#12262b;display:grid;grid-template-columns:minmax(0,2.15fr) minmax(285px,1fr);border:1px solid #2f494e;border-radius:9px;overflow:hidden}
+video{width:100%;display:block;aspect-ratio:16/9;background:#040809;align-self:center}
+aside{padding:clamp(18px,2vw,30px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.label,.num{color:#ffbf63}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.3vw,36px);line-height:1.2}p{font-size:14px;color:#bdd1d3}
+.tab{display:flex;align-items:center;text-align:left;gap:12px;padding:7px;border:1px solid #36545a;border-radius:5px;font-weight:600;font-size:15px}.tab img{width:31%;border-radius:2px}.tab small{display:block}.tab[aria-pressed=true]{background:#213b3c;border-color:#e7b868}
+.row{margin:32px 0 18px}h2{font-size:22px}section{display:grid;gap:22px 16px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.shot img{aspect-ratio:16/9;width:100%;border-radius:5px;display:block;object-fit:cover}.shot{display:block}.shot h3{font-size:17px;margin:9px 0 1px}.num{margin-right:8px}
+.shot:hover h3,button:hover,footer a:hover{color:#ffc162}.shot:hover img{outline:2px solid #ffc162}footer{margin-block:35px 0;padding-block:18px 30px;flex-wrap:wrap;border-top:1px solid #2d454b}
+dialog{padding:0;background:#0c171b;border:1px solid #38565b;color:#fff;max-width:min(94vw,155vh);width:1400px;border-radius:6px}dialog::backdrop{background:#020709ed}dialog img{width:100%;display:block}dialog .row{margin:10px 16px}dialog button{font-size:21px;padding:2px 10px}dialog strong{flex:1;text-align:center}
+@media(max-width:990px){.feature{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr}aside>*:not(button){grid-column:1/-1}section{grid-template-columns:1fr 1fr}}
+@media(max-width:550px){header{height:62px}.tab img{display:none}.tab{font-size:14px}.tab small{font-size:10px;letter-spacing:0}aside{padding:15px;gap:9px}section{grid-template-columns:1fr}.row{flex-wrap:wrap;margin:24px 0 12px}dialog .row{flex-wrap:nowrap;gap:0;margin:4px}.brand small{font-size:10px}.row small{font-size:11px}}
+</style></head><body><header><div class="brand">潮界工事 <small>TIDEWORKS</small></div><button id="lang" type="button">English</button></header>
+<main><div class="feature"><video id="screen" controls playsinline preload="metadata" poster="images/trailer.jpg" src="Tideworks-Trailer.mp4"></video><aside>
+<div class="label" data-en="GAME FOOTAGE">实机影像</div><h1>熄灯海岸</h1>
+<p data-en="From a four-person squad to combined arms. Watch the trailer or follow the orders in a street battle.">从四人小队到陆空协同。选择战役预告，或跟着指挥界面看一场街区突围。</p>
+<button class="tab" aria-pressed="true" data-video="Tideworks-Trailer.mp4"><img alt="" src="images/trailer.jpg"><span><b data-en="Blackout Coast">熄灯海岸</b><small>00:36　1600 × 900</small></span></button>
+<button class="tab" aria-pressed="false" data-video="Tideworks-Gameplay.mp4"><img alt="" src="images/orders.webp"><span><b data-en="Urban combat">街区战斗实录</b><small>00:18　1920 × 1080</small></span></button>
+</aside></div><div class="row"><h2 data-en="Battlefield gallery">战场图集</h2><small>1920 × 1080　/　<span data-en="OPEN FULL SIZE">点击放大</span></small></div><section></section></main>
+<footer><span>© TIDEWORKS CONTRIBUTORS　/　CC BY 4.0</span><a href="https://github.com/xinyujituan/Tideworks">GITHUB ↗</a><span>QQ 336787216</span></footer>
+<dialog id="lightbox"><img alt=""><div class="row"><button aria-label="Previous / 上一张">←</button><strong></strong><button aria-label="Next / 下一张">→</button><button aria-label="Close / 关闭">×</button></div></dialog>
+<script>
+const scenes=[["breakout", "街区突围", "Breaking through", "步兵下车进楼，战车封锁十字路口。", "Infantry enter the buildings while armor holds the crossroads."], ["echo", "回声突击", "Echo strike", "先清掉高射炮，再让三架「回声」直扑跑道。", "Clear the anti-aircraft guns before sending three Echo drones down the runway."], ["harbor", "盐港开局", "Harbor opening", "沿海岸线展开基地，给矿车留出回程。", "Expand along the shoreline and keep a clear route back for the harvesters."], ["snipers", "雪地狙击", "Snipers in the snow", "侦察兵走在前面，两名狙击手守住雪地路口。", "Scout ahead while two snipers cover the snowbound junction."], ["airfield", "机场整备", "On the flight line", "机场满员，下一架飞机要等机位空出来。", "The airfield is at capacity. The next aircraft needs a free slot."], ["spy", "二十四秒", "Twenty-four seconds", "间谍潜入发电站，趁防御塔停火让装甲部队穿过防线。", "Infiltrate the power plant and move in while the towers are silent."], ["blackout", "全城熄灯", "Blackout", "第五关开局雷达离线。赶在敌军抵达前恢复供电。", "Mission five starts with the radar offline. Restore power before the first wave."], ["orders", "坦克集结", "Armor on the move", "选中五辆坦克，在路口标记下一个目标。", "Select five tanks and designate the next target at the intersection."]]
+const lang=document.querySelector('#lang'),video=document.querySelector('video'),tabs=[...document.querySelectorAll('.tab')],box=document.querySelector('dialog'),controls=box.querySelectorAll('button')
+let en=0,n=0,active=0
+const labels=document.querySelectorAll('[data-en]')
+labels.forEach(item=>item.dataset.zh=item.textContent)
+function render(){
+ document.documentElement.lang=en?'en':'zh-CN'
+ lang.textContent=en?'中文':'English'
+ labels.forEach(item=>item.textContent=item.dataset[en?'en':'zh'])
+ document.querySelector('h1').textContent=tabs[active].querySelector('b').textContent
+ const grid=document.querySelector('section')
+ grid.replaceChildren()
+ scenes.forEach((s,i)=>{
+  const a=document.createElement('a');a.className='shot';a.href='images/'+s[0]+'.webp'
+  a.innerHTML='<img><h3><span class="num">0'+(i+1)+'</span></h3><p></p>'
+  a.firstChild.src=a.href;a.firstChild.alt=s[1+en];a.querySelector('h3').append(s[1+en]);a.lastChild.textContent=s[3+en]
+  a.onclick=e=>{if(box.showModal){e.preventDefault();show(i)}};grid.append(a)
+ })
+}
+lang.onclick=()=>{en=1-en;render()}
+tabs.forEach((t,i)=>t.onclick=()=>{if(active!==i){active=i;video.pause();video.poster=t.querySelector('img').src;video.src=t.dataset.video;tabs.forEach(a=>a.setAttribute('aria-pressed',String(a===t)));document.querySelector('h1').textContent=t.querySelector('b').textContent}video.play().catch(()=>{})})
+function show(i){n=(i+scenes.length)%scenes.length;const s=scenes[n],im=box.querySelector('img');im.src='images/'+s[0]+'.webp';im.alt=s[1+en];box.querySelector('strong').textContent=s[1+en];if(!box.open){video.pause();box.showModal()}}
+controls[0].onclick=()=>show(n-1);controls[1].onclick=()=>show(n+1);controls[2].onclick=()=>box.close()
+box.onkeydown=e=>{if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)}
+box.onclick=e=>{if(e.target===box)box.close()}
+render()
+</script></body></html>

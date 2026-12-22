@@ -2,9 +2,38 @@
 
 [English guide](README.en.md) · [中文手册](#从源码开局) · [素材与许可](ASSETS.md) · **QQ 群 336787216**
 
-![潮界工事港口](HongJing/Assets/Tide/Resources/Tide/Harbor.png)
-
 从一座发电站起步，守住矿车的回程，派步兵抢占街区，再用装甲和空中火力突破防线。《潮界工事》是一款支持剧情战役、遭遇战和多人房间的即时战略游戏。你可以在四章共 20 关的「熄灯海岸」中学习小队指挥，也可以在最多八个席位的地图上自选阵营和盟友。
+
+## 实机预告与操作录像
+
+| [▶ 《熄灯海岸》战役预告 · 00:36](Showcase/Tideworks-Trailer.mp4) | [▶ 街区突围 · 完整操作界面 · 00:18](Showcase/Tideworks-Gameplay.mp4) |
+|:---|:---|
+| [![《熄灯海岸》战役预告](Showcase/preview.gif)](Showcase/Tideworks-Trailer.mp4) | [![街区突围 · 完整操作界面](Showcase/images/orders.webp)](Showcase/Tideworks-Gameplay.mp4) |
+
+点击画面打开 MP4。解压后双击 **Showcase/index.html**，可离线观看视频、切换中英文、放大八张实机图。战役画面录自 Windows 0.20.2，街区战斗录自 0.19.0，界面和规则可能与本版略有差异。
+
+## 战场图集
+
+| 街区突围 | 回声突击 |
+|:---|:---|
+| [![街区突围](Showcase/images/breakout.webp)](Showcase/images/breakout.webp) | [![回声突击](Showcase/images/echo.webp)](Showcase/images/echo.webp) |
+
+| 盐港开局 | 雪地狙击 |
+|:---|:---|
+| [![盐港开局](Showcase/images/harbor.webp)](Showcase/images/harbor.webp) | [![雪地狙击](Showcase/images/snipers.webp)](Showcase/images/snipers.webp) |
+
+<details>
+<summary>再看四张实机图</summary>
+
+| 机场整备 | 二十四秒 |
+|:---|:---|
+| [![机场整备](Showcase/images/airfield.webp)](Showcase/images/airfield.webp) | [![二十四秒](Showcase/images/spy.webp)](Showcase/images/spy.webp) |
+
+| 全城熄灯 | 坦克集结 |
+|:---|:---|
+| [![全城熄灯](Showcase/images/blackout.webp)](Showcase/images/blackout.webp) | [![坦克集结](Showcase/images/orders.webp)](Showcase/images/orders.webp) |
+
+</details>
 
 本仓库提供 Unity 客户端、运行所需素材、共享战斗模拟、.NET 大厅与对局节点、数据库结构、Vue 管理后台和模拟测试。**这是一份源码发行版，游戏界面以中文为主。** 不含安装包、现成账号或托管服务。社区版使用独立的本地数据目录，默认只连接你的电脑。
 

@@ -2,9 +2,38 @@
 
 [中文手册](README.md) · [Assets and credits](ASSETS.md) · **QQ group 336787216**
 
-![Tideworks harbor](HongJing/Assets/Tide/Resources/Tide/Harbor.png)
-
 Start with a power plant, keep the harvesters moving, then push through town with infantry, armor and air support. Tideworks is a real-time strategy game with a 20-mission campaign across four chapters, skirmishes and multiplayer rooms for up to eight players.
+
+## Gameplay videos
+
+| [▶ Blackout Coast campaign trailer · 00:36](Showcase/Tideworks-Trailer.mp4) | [▶ Urban combat with the full interface · 00:18](Showcase/Tideworks-Gameplay.mp4) |
+|:---|:---|
+| [![Blackout Coast campaign trailer](Showcase/preview.gif)](Showcase/Tideworks-Trailer.mp4) | [![Urban combat with the full interface](Showcase/images/orders.webp)](Showcase/Tideworks-Gameplay.mp4) |
+
+Select either image to open the MP4. After extraction, open **Showcase/index.html** to watch both videos offline, switch languages and enlarge all eight screenshots. Campaign footage was recorded on Windows 0.20.2 and urban combat on 0.19.0. The interface and rules may differ from this release.
+
+## Battlefield gallery
+
+| Breaking through | Echo strike |
+|:---|:---|
+| [![Breaking through](Showcase/images/breakout.webp)](Showcase/images/breakout.webp) | [![Echo strike](Showcase/images/echo.webp)](Showcase/images/echo.webp) |
+
+| Harbor opening | Snipers in the snow |
+|:---|:---|
+| [![Harbor opening](Showcase/images/harbor.webp)](Showcase/images/harbor.webp) | [![Snipers in the snow](Showcase/images/snipers.webp)](Showcase/images/snipers.webp) |
+
+<details>
+<summary>View four more screenshots</summary>
+
+| On the flight line | Twenty-four seconds |
+|:---|:---|
+| [![On the flight line](Showcase/images/airfield.webp)](Showcase/images/airfield.webp) | [![Twenty-four seconds](Showcase/images/spy.webp)](Showcase/images/spy.webp) |
+
+| Blackout | Armor on the move |
+|:---|:---|
+| [![Blackout](Showcase/images/blackout.webp)](Showcase/images/blackout.webp) | [![Armor on the move](Showcase/images/orders.webp)](Showcase/images/orders.webp) |
+
+</details>
 
 This source distribution includes the Unity client and runtime assets, shared simulation, .NET lobby and match server, database migrations, Vue admin console and simulation tests. **The game interface is primarily in Chinese.** The community edition runs on your own computer with separate local data. It includes no prebuilt player, hosted account or hosted service.
 
