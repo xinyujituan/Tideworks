@@ -1,0 +1,8 @@
+{
+  "name": "Tide.Sim",
+  "rootNamespace": "Tide.Sim",
+  "autoReferenced": true,
+  "allowUnsafeCode": false,
+  "noEngineReferences": true,
+  "references": []
+}

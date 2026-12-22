@@ -1,0 +1,20 @@
+* -text
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.cs text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.ts text eol=lf
+*.vue text eol=lf
+*.sql text eol=lf
+*.gz binary
+*.frostmesh binary
+*.tmarmour binary
+*.tidecoast binary
+*.wav binary
+*.png binary
+*.jpg binary
+*.bytes binary
+*.ttf binary
+
+*.zip binary

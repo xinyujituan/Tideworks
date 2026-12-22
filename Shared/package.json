@@ -1,0 +1,7 @@
+{
+  "name": "com.tide.sim",
+  "version": "1.0.0",
+  "displayName": "潮界工事 · 战场规则",
+  "description": "客户端与对局节点共享的战场规则、地图、视野、人工智能和回放。",
+  "unity": "6000.0"
+}

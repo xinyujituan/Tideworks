@@ -1,0 +1,28 @@
+Tideworks / 潮界工事
+Roadwork ground surfaces - source manifest
+License CC0 1.0    https://creativecommons.org/publicdomain/zero/1.0/
+Poly Haven asset license    https://polyhaven.com/license
+
+Snow 03    Rob Tuytel
+https://polyhaven.com/a/snow_03
+DriftBase.jpg, DriftSlope.jpg    2000 x 2000 mm
+
+Snow 05    Rob Tuytel
+https://polyhaven.com/a/snow_05
+WheelBase.jpg, WheelSlope.jpg    3000 x 3000 mm
+
+Snow Floor    eye-candy.xyz
+https://polyhaven.com/a/snow_floor
+SlushBase.jpg, SlushSlope.jpg    2000 x 2000 mm
+
+Worn Asphalt    Amal Kumar
+https://polyhaven.com/a/worn_asphalt
+TarBase.jpg, TarSlope.jpg    2000 x 2000 mm
+
+Forest Ground 01    Rob Tuytel
+https://polyhaven.com/a/forrest_ground_01
+ThatchBase.jpg, ThatchSlope.jpg    2000 x 2000 mm
+
+Each source is an original, unedited 1K color or OpenGL normal map.
+Unity generates platform-specific mip maps and GPU compression.
+Original hashes and file links are in ArtSource/Frost/Library/Attribution.json.

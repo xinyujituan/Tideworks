@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="../Wire/Tide.Wire.csproj" />
+  </ItemGroup>
+</Project>
+

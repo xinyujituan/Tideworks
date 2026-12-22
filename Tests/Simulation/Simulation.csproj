@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>Tide.Simulation.Tests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../Shared/Tide.Sim.csproj" /></ItemGroup>
+  <ItemGroup><Compile Include="../SimNext/EdgeFixtures.cs" Link="EdgeFixtures.cs" /></ItemGroup>
+  <ItemGroup><None Update="Fixtures/*.gz" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <ItemGroup><None Update="TraceTemplate.html" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+</Project>

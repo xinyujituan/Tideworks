@@ -1,0 +1,29 @@
+{
+  "name": "tide-operations",
+  "version": "1.0.0",
+  "description": "潮界工事运营中心",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "npm run typecheck && node licenses.mjs && vite build"
+  },
+  "dependencies": {
+    "@lucide/vue": "1.93.0",
+    "qrcode": "1.5.4",
+    "vue": "3.5.47"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "@types/qrcode": "^1.5.5",
+    "@vitejs/plugin-vue": "6.1.1",
+    "playwright": "1.66.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.4",
+    "vue-tsc": "3.4.2"
+  }
+}

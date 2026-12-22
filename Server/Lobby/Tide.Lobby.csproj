@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="../Wire/Tide.Wire.csproj" />
+    <ProjectReference Include="../Admin/Tide.Admin.csproj" />
+    <PackageReference Include="Npgsql" Version="10.0.4" />
+    <EmbeddedResource Include="../Database/*.sql" Link="Migrations/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
+

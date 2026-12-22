@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>潮界工事 · 领航员复盘</title>
+<style>
+:root{color-scheme:dark;--bg:#0b161c;--panel:#12252c;--ink:#e0f0ea;--muted:#a8bcc1;--rule:#2e464e;--mint:#75e0c2;--orange:#ffb472;--amber:#f1d3a1;--blue:#83c5ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:15px/1.65 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;color:var(--ink)}
+main{max-width:1330px;margin:auto;padding:clamp(14px,3vw,36px)}
+header,.spread,.toolbar,.pager,.legend,.facts{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--rule)}
+h1,h2,p{margin:0}h1{font-weight:650;font-size:clamp(23px,3vw,31px);letter-spacing:.03em}
+h2{font-size:17px}small,.muted,footer{font-size:13px;color:var(--muted)}small{display:block}b,output,time{font-variant-numeric:tabular-nums}
+.kicker{color:var(--mint);font-size:13px;letter-spacing:.18em;font-weight:700}
+button,select{background:#1b333d;font:inherit;color:var(--ink);border:1px solid #405961;padding:8px 14px;border-radius:7px;min-height:42px;cursor:pointer}
+button:hover,select:hover{border-color:var(--mint)}button:disabled{opacity:.38;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+input[type=range]{display:block;width:100%;accent-color:var(--mint);margin:12px 0 4px;height:26px;cursor:pointer}
+.grid{display:grid;grid-template-columns:minmax(250px,.95fr) minmax(350px,1.05fr);align-items:start;gap:24px}
+article{background:var(--panel);border:1px solid var(--rule);border-radius:13px;padding:clamp(15px,2vw,24px)}
+.map{width:100%;display:block;aspect-ratio:1;border:1px solid var(--rule);border-radius:8px;margin:13px 0 9px;background:#081116}
+.legend{justify-content:flex-start;font-size:13px;gap:15px}
+.own{color:var(--mint)}.enemy{color:var(--orange)}.ore{color:var(--amber)}.ally{color:var(--blue)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.facts b{display:block;font-size:21px;line-height:1.25}.facts small{font-size:13px}
+.view{margin-top:18px}.toolbar{align-items:flex-end}.toolbar output{font-size:20px;font-weight:680}
+.pager{justify-content:flex-start;margin:12px 0 0}.pager button{flex:1}
+.note{border-left:3px solid var(--mint);margin:15px 0;padding:9px 14px;background:#17343b}
+.note small{margin-top:4px}#reason{font-weight:640;font-size:17px}
+.log{margin-top:12px;max-height:420px;overflow:auto;scrollbar-color:#4f6c76 #142931}
+.log button{display:grid;grid-template-columns:52px 1fr;gap:9px;text-align:left;width:100%;border:0;border-radius:0;border-bottom:1px solid var(--rule);background:none;padding:10px 6px}
+.log button time{color:var(--blue)}.log button:hover{background:#1a3740}
+.log button[aria-current=true]{background:#20404a;box-shadow:inset 3px 0 var(--mint)}
+footer{border-top:1px solid var(--rule);margin-top:21px;padding:14px 0}
+#context{min-height:3em}#meta{font-feature-settings:"tnum"}#stance{color:var(--mint)}
+@media(max-width:800px){.grid{grid-template-columns:1fr;gap:15px}.facts{gap:6px}.legend{gap:10px}.pager button{padding:8px}.map{max-height:65vh;object-fit:contain}.log{max-height:320px}}
+@media(max-width:420px){.facts{grid-template-columns:repeat(2,1fr)}.pager button{font-size:14px}.grid{display:block}article+article{margin-top:16px}}
+</style>
+</head>
+<body><main>
+<header><div><div class="kicker">潮界工事　/　决策复盘</div><h1 id="title">领航员的视野</h1><small id="meta"></small></div>
+<label for="seat"><small>切换观察席位</small><select id="seat"></select></label></header>
+<div class="grid">
+<article><div class="spread"><h2>已知战场</h2><small id="snapshot"></small></div>
+<canvas class="map" width="800" height="800" id="map" role="img" aria-label="当前席位能看到的战场与已探明的地形"></canvas>
+<div class="legend"><span class="own">● 己方</span><span class="ally">● 盟友</span><span class="enemy">◆ 可见对手</span><span class="ore">✦ 潮晶床</span><span>□ 建筑</span></div>
+<div class="facts" id="facts"></div>
+<p class="muted" id="mapHelp"></p>
+</article>
+<article>
+<div class="toolbar"><div><h2>复盘时间</h2><small id="step"></small></div><output id="at" for="cursor"></output></div>
+<input id="cursor" type="range" min="0" step="1" aria-label="选择战斗步">
+<div class="pager"><button id="prev">上一令</button><button id="change">下次变招</button><button id="next">下一令</button></div>
+<div class="view"><div class="spread"><h2 id="stance"></h2><small id="actionTime"></small></div>
+<div class="note"><div id="reason"></div><small id="context"></small></div>
+<p class="muted" id="observation"></p></div>
+<div class="view spread"><h2>已执行命令</h2><small id="total"></small></div>
+<div class="log" id="orders" aria-label="命令记录"></div>
+</article></div>
+<footer id="verify"></footer>
+</main>
+<script id="data" type="application/json">@@TRACE@@</script>
+<script>
+'use strict';
+const game=JSON.parse(document.getElementById('data').textContent);
+const el=id=>document.getElementById(id);
+const seat=el('seat'),cursor=el('cursor'),orders=el('orders'),map=el('map'),ctx=map.getContext('2d');
+const op={Move:'移动',AttackMove:'推进',Patrol:'巡逻',Attack:'集火',Follow:'跟随',Harvest:'采集',Hold:'驻守',Stop:'停止',Retreat:'撤回',
+Build:'建造',Train:'生产',Cancel:'取消',Promote:'调整顺序',Sell:'出售',Repair:'维修',Rally:'集结',Research:'研发',Ping:'标记',Surrender:'投降'};
+const pad=n=>String(n).padStart(2,'0');
+const clock=t=>Math.floor(t/game.hz/60)+'分'+pad(Math.floor(t/game.hz)%60)+'秒';
+const moment=t=>Math.floor(t/game.hz/60)+'′'+pad(Math.floor(t/game.hz)%60)+'″';
+const label=c=>(op[c.op]||c.op)+(c.name?' · '+c.name:'')+(c.targetName?' · '+c.targetName:'')+(c.count>1?' · '+c.count+' 辆':'');
+const level=['人工','简单','普通','困难'];
+el('title').textContent=game.mapName+' · 领航员的视野';
+el('meta').textContent='规则 '+game.version+'　种子 '+game.seed+'　时长 '+clock(game.ticks)+'　'+(game.winner<0?'平局':'队伍 '+(game.winner+1)+' 胜出');
+el('verify').textContent='离线开发记录　·　共 '+game.commands.length+' 条命令，逐条与同版本重演一致。已核对关键帧和终局校验值 '+game.hash+'。只展示所选席位当时可知的敌军与资源点。';
+el('mapHelp').textContent='地图每 '+game.interval/game.hz+' 秒取样，使用当前时间之前最近的一帧。暗色区域为探索记忆，深色为未知。右侧数字按每条命令发出前的视野单独计算。';
+game.seats.forEach((s,i)=>{const option=document.createElement('option');option.value=i;option.textContent=(i+1)+'　'+s.name+' · '+level[s.ai];seat.append(option);});
+cursor.max=game.ticks;
+let side=0,actions=[],changes=[],active=-1,last=null,frameNumber=-1;
+function field(frame) {
+ const w=game.w,h=game.h,s=map.width/w;
+ const fog=new Uint8Array(w*h);let at=0;
+ for(const r of frame.fog){const end=at+(r>>2);fog.fill(r&3,at,end);at=end;}
+ const colors=['#45675a','#18354a','#727e78',frame.tide?'#857651':'#24536b','#ac9173'];
+ ctx.fillStyle='#081116';ctx.fillRect(0,0,map.width,map.height);
+ for(let i=0;i<fog.length;i++){
+   if(fog[i]===0)continue;ctx.globalAlpha=fog[i]===1 ? .42 : 1;ctx.fillStyle=colors[game.tiles[i]];
+   ctx.fillRect(Math.floor((i%w)*s),Math.floor(Math.floor(i/w)*s),Math.ceil(s),Math.ceil(s));
+ }
+ ctx.globalAlpha=1;
+ const a=frame.actors;
+ for(let k=0;k<a.length;k+=8){
+   const owner=a[k+1],mine=owner<0,enemy=!mine&&game.seats[owner].team!==game.seats[side].team;
+   const x=(a[k+3]/128+.5)*s,z=(a[k+4]/128+.5)*s,sz=a[k+5],r=sz>1?s*sz*.45:Math.max(3.2,s*.46);
+   const color=mine?'#f1d3a1':enemy?'#ffb472':owner===side?'#75e0c2':'#83c5ea';
+   ctx.lineWidth=1.7;ctx.strokeStyle='#0a151b';ctx.fillStyle=color;ctx.beginPath();
+   if(mine||enemy&&sz===1){ctx.moveTo(x,z-r*1.2);ctx.lineTo(x+r,z);ctx.lineTo(x,z+r*1.2);ctx.lineTo(x-r,z);ctx.closePath();}
+   else if(sz>1){ctx.rect(x-r,z-r,2*r,2*r);}
+   else ctx.arc(x,z,r,0,2*Math.PI);
+   ctx.fill();ctx.stroke();
+   if(sz>1&&!mine){ctx.fillStyle='#12252c';ctx.fillRect(x-r*.58,z-r*.58,1.16*r,1.16*r);
+      if(a[k+2]===2){ctx.fillStyle=color;ctx.fillRect(x-r*.31,z-r*.31,.62*r,.62*r);}}
+   if(!mine&&a[k+6]<100&&sz>1){ctx.fillStyle='#f7e6d1';ctx.fillRect(x-r,z-r-5,2*r*a[k+6]/100,2.8);}
+ }
+ const facts=[['剩余潮晶',frame.credits],['供能结余',frame.reserve],['己方单位',frame.units],['运作与在建',frame.buildings],
+              ['已采集',frame.gathered],['已生产',frame.produced],['击毁',frame.kills],['损失',frame.losses]];
+ el('facts').replaceChildren(...facts.map(([name,value])=>{const box=document.createElement('div'),a=document.createElement('small'),b=document.createElement('b');a.textContent=name;b.textContent=value;box.append(a,b);return box;}));
+ el('snapshot').textContent=clock(frame.tick)+' · '+(game.tiles.includes(3)?frame.tide?'低潮':'高潮':'固定海岸');
+}
+function present(t,selection,scroll=true) {
+ t=Math.max(0,Math.min(t,game.ticks));cursor.value=t;
+ const frames=game.snapshots[side];
+ let k=frames.length-1;while(k>0&&frames[k].tick>t)k--;
+ if(k!==frameNumber){field(frames[k]);frameNumber=k;}
+ el('at').textContent=clock(t)+' / '+clock(game.ticks);
+ el('step').textContent='第 '+t+' 步，共 '+game.ticks+' 步';
+ let chosen=selection;
+ if(chosen===undefined){chosen=actions.length-1;while(chosen>=0&&actions[chosen].tick>t)chosen--;}
+ if(last)last.removeAttribute('aria-current');
+ active=chosen;const c=actions[active];
+ last=orders.children[active];
+ if(last){last.setAttribute('aria-current','true');if(scroll)orders.scrollTop=Math.max(0,last.offsetTop-orders.offsetTop-70);}
+ el('prev').disabled=active<1;el('next').disabled=active>=actions.length-1;
+ el('change').disabled=!changes.some(x=>x.tick>t);
+ el('stance').textContent=c?label(c):'等待首次指挥';
+ el('actionTime').textContent=c?'上次下令于第 '+c.tick+' 步':'';
+ el('reason').textContent=c?c.text:'开局观察';
+ el('context').textContent=c?'下令前　潮晶 '+c.credits+'　供能结余 '+c.reserve+'　己方单位 '+c.units+'　可见敌军 '+c.visible+'　空中 '+c.air+'　重型 '+c.heavy+'　近家威胁 '+c.near:'领航员尚未发出命令。';
+ const recent=changes.filter(x=>x.tick<=t).at(-1);
+ el('observation').textContent=recent?clock(recent.tick)+'  '+recent.text.slice(recent.text.indexOf(' · ')+3):'尚无策略变更。';
+}
+function selectSide() {
+ side=+seat.value;frameNumber=-1;
+ actions=game.commands.filter(c=>c.seat===side);changes=game.changes.filter(c=>c.seat===side);
+ orders.replaceChildren();
+ actions.forEach((c,i)=>{
+  const btn=document.createElement('button'),when=document.createElement('time'),text=document.createElement('span');
+  when.textContent=moment(c.tick);text.textContent=label(c)+'　·　'+c.stance;btn.append(when,text);
+  btn.onclick=()=>present(c.tick,i,false);orders.append(btn);
+ });
+ el('total').textContent=actions.length+' 次下令　'+changes.length+' 次调整';
+ present(+cursor.value);
+}
+seat.onchange=selectSide;cursor.oninput=()=>present(+cursor.value);
+el('prev').onclick=()=>{if(active>0)present(actions[active-1].tick,active-1);};
+el('next').onclick=()=>{if(active+1<actions.length)present(actions[active+1].tick,active+1);};
+el('change').onclick=()=>{const c=changes.find(x=>x.tick>+cursor.value);if(c)present(c.tick);};
+seat.value='0';cursor.value=Math.min(game.ticks,Math.max(15*game.hz,Math.round(game.ticks*.48)));selectSide();
+</script></body></html>
