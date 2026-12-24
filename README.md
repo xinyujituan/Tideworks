@@ -1,5 +1,17 @@
 # 潮界工事 · Tideworks
 
+> 免费开源即时战略游戏，支持 Windows、Android、20 关战役、遭遇战和多人房间。
+
+## 先从这里开始
+
+- **直接游玩**：[Windows x64 解压即玩](https://github.com/xinyujituan/Tideworks/releases/download/v0.21.0/Tideworks-Win64-0.21.0.zip) · [Android ARM64 安装包](https://github.com/xinyujituan/Tideworks/releases/download/v0.21.0/Tideworks-Android-arm64-0.21.0-2101.apk)
+- **想自建或改规则**：[完整源码仓库](https://github.com/xinyujituan/Tideworks) · [发布页与校验文件](https://github.com/xinyujituan/Tideworks/releases/tag/v0.21.0)
+- **先看实机**：[战役预告](Showcase/Tideworks-Trailer.mp4) · [街区操作录像](Showcase/Tideworks-Gameplay.mp4)
+- **交流反馈**：QQ 群 336787216
+
+[English guide](README.en.md) · [中文手册](#从源码开局) · [素材与许可](ASSETS.md)
+
+
 [English guide](README.en.md) · [中文手册](#从源码开局) · [素材与许可](ASSETS.md) · **QQ 群 336787216**
 
 **[下载 Windows x64 · ZIP · 433.7 MiB](https://github.com/xinyujituan/Tideworks/releases/download/v0.21.0/Tideworks-Win64-0.21.0.zip)**　｜　**[下载 Android ARM64 · APK · 415.8 MiB](https://github.com/xinyujituan/Tideworks/releases/download/v0.21.0/Tideworks-Android-arm64-0.21.0-2101.apk)**　｜　[0.21.0 版本说明与校验](https://github.com/xinyujituan/Tideworks/releases/tag/v0.21.0)
