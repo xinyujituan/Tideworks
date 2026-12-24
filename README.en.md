@@ -1,5 +1,17 @@
 # Tideworks · 潮界工事
 
+> Free and open-source real-time strategy game for Windows and Android, with a 20-mission campaign, skirmishes and multiplayer rooms.
+
+## Start here
+
+- **Play now**: [Windows x64 ZIP](https://github.com/xinyujituan/Tideworks/releases/download/v0.21.0/Tideworks-Win64-0.21.0.zip) · [Android ARM64 APK](https://github.com/xinyujituan/Tideworks/releases/download/v0.21.0/Tideworks-Android-arm64-0.21.0-2101.apk)
+- **Host or modify it**: [full source repository](https://github.com/xinyujituan/Tideworks) · [release notes and checksums](https://github.com/xinyujituan/Tideworks/releases/tag/v0.21.0)
+- **See it in action**: [campaign trailer](Showcase/Tideworks-Trailer.mp4) · [urban combat video](Showcase/Tideworks-Gameplay.mp4)
+- **Community feedback**: QQ group 336787216
+
+[中文手册](README.md) · [Assets and credits](ASSETS.md)
+
+
 [中文手册](README.md) · [Assets and credits](ASSETS.md) · **QQ group 336787216**
 
 **[Windows x64 · ZIP · 433.7 MiB](https://github.com/xinyujituan/Tideworks/releases/download/v0.21.0/Tideworks-Win64-0.21.0.zip)** · **[Android ARM64 · APK · 415.8 MiB](https://github.com/xinyujituan/Tideworks/releases/download/v0.21.0/Tideworks-Android-arm64-0.21.0-2101.apk)** · [0.21.0 release notes and checksums](https://github.com/xinyujituan/Tideworks/releases/tag/v0.21.0)
