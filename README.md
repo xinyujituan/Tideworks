@@ -9,13 +9,6 @@
 - **先看实机**：[战役预告](Showcase/Tideworks-Trailer.mp4) · [街区操作录像](Showcase/Tideworks-Gameplay.mp4)
 - **交流反馈**：QQ 群 336787216
 
-[English guide](README.en.md) · [中文手册](#从源码开局) · [素材与许可](ASSETS.md)
-
-
-[English guide](README.en.md) · [中文手册](#从源码开局) · [素材与许可](ASSETS.md) · **QQ 群 336787216**
-
-**[下载 Windows x64 · ZIP · 433.7 MiB](https://github.com/xinyujituan/Tideworks/releases/download/v0.21.0/Tideworks-Win64-0.21.0.zip)**　｜　**[下载 Android ARM64 · APK · 415.8 MiB](https://github.com/xinyujituan/Tideworks/releases/download/v0.21.0/Tideworks-Android-arm64-0.21.0-2101.apk)**　｜　[0.21.0 版本说明与校验](https://github.com/xinyujituan/Tideworks/releases/tag/v0.21.0)
-
 官服版免费游玩，无需安装 Unity。Windows 请完整解压后运行 **Tideworks.exe**，Android 8.0 及以上的 ARM64 设备请安装 APK。首次启动请联网注册或登录。想自己搭建服务器或修改游戏，请看[社区版源码手册](#从源码开局)。
 
 从一座发电站起步，守住矿车的回程，派步兵抢占街区，再用装甲和空中火力突破防线。《潮界工事》是一款支持剧情战役、遭遇战和多人房间的即时战略游戏。你可以在四章共 20 关的「熄灯海岸」中学习小队指挥，也可以在最多八个席位的地图上自选阵营和盟友。
