@@ -9,13 +9,6 @@
 - **See it in action**: [campaign trailer](Showcase/Tideworks-Trailer.mp4) · [urban combat video](Showcase/Tideworks-Gameplay.mp4)
 - **Community feedback**: QQ group 336787216
 
-[中文手册](README.md) · [Assets and credits](ASSETS.md)
-
-
-[中文手册](README.md) · [Assets and credits](ASSETS.md) · **QQ group 336787216**
-
-**[Windows x64 · ZIP · 433.7 MiB](https://github.com/xinyujituan/Tideworks/releases/download/v0.21.0/Tideworks-Win64-0.21.0.zip)** · **[Android ARM64 · APK · 415.8 MiB](https://github.com/xinyujituan/Tideworks/releases/download/v0.21.0/Tideworks-Android-arm64-0.21.0-2101.apk)** · [0.21.0 release notes and checksums](https://github.com/xinyujituan/Tideworks/releases/tag/v0.21.0)
-
 Play for free on the official servers without installing Unity. Extract the entire Windows ZIP and run **Tideworks.exe**, or install the APK on an ARM64 device running Android 8.0 or later. Sign in or register online at first launch. The game UI is mainly in Chinese. For self-hosting and development, see the [community setup guide](#play-from-source-on-windows-x64).
 
 Start with a power plant, keep the harvesters moving, then push through town with infantry, armor and air support. Tideworks is a real-time strategy game with a 20-mission campaign across four chapters, skirmishes and multiplayer rooms for up to eight players.
